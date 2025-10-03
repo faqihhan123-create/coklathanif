@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cacao Noir — Batang Cokelat Premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f0d0c;
+      --bg-card: #181311;
+      --accent-satin: #5a3b2e;
+      --accent-caramel: #a1663c;
+      --accent-cream: #f7e3c3;
+      --text-main: #f5f0eb;
+      --text-muted: rgba(245, 240, 235, 0.68);
+      --shadow-soft: 0 18px 45px rgba(15, 9, 6, 0.35);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --transition-base: 220ms ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at top, rgba(90, 59, 46, 0.18), transparent 55%), #0b0705;
+      color: var(--text-main);
+      line-height: 1.7;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      backdrop-filter: blur(14px);
+      background: rgba(15, 9, 6, 0.86);
+      border-bottom: 1px solid rgba(161, 102, 60, 0.18);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 26px;
+      list-style: none;
+    }
+
+    nav li a {
+      font-weight: 500;
+      transition: color var(--transition-base);
+    }
+
+    nav li a:hover {
+      color: var(--accent-caramel);
+    }
+
+    .nav-cta {
+      padding: 10px 22px;
+      background: linear-gradient(130deg, rgba(161, 102, 60, 0.92), rgba(90, 59, 46, 0.92));
+      border-radius: 999px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(161, 102, 60, 0.28);
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 40px rgba(161, 102, 60, 0.38);
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 96px 24px 120px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 60px;
+      align-items: center;
+      margin-bottom: 120px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.4rem);
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-secondary {
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+    }
+
+    .btn-primary {
+      background: linear-gradient(120deg, #a77957, #5a3b2e);
+      color: #120a08;
+      box-shadow: 0 16px 38px rgba(161, 118, 87, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 48px rgba(161, 118, 87, 0.45);
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(247, 227, 195, 0.4);
+      color: var(--text-main);
+      background: rgba(24, 19, 17, 0.65);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      background: rgba(24, 19, 17, 0.95);
+      box-shadow: 0 12px 32px rgba(24, 19, 17, 0.4);
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 40px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, rgba(24, 19, 17, 0.9), rgba(15, 9, 6, 0.9));
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      inset: -120px -80px auto auto;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(161, 102, 60, 0.56), transparent 65%);
+      filter: blur(6px);
+      opacity: 0.8;
+      z-index: -1;
+      transform: rotate(12deg);
+    }
+
+    .hero-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      margin-bottom: 16px;
+    }
+
+    .hero-card p {
+      color: var(--text-muted);
+    }
+
+    .stats {
+      display: flex;
+      gap: 28px;
+      margin-top: 36px;
+    }
+
+    .stat-item span {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--accent-cream);
+    }
+
+    .badge {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      background: rgba(247, 227, 195, 0.1);
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 227, 195, 0.28);
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    section {
+      margin-bottom: 120px;
+    }
+
+    .section-header {
+      max-width: 720px;
+      margin-bottom: 38px;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3vw, 3rem);
+      margin-bottom: 16px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 26px;
+    }
+
+    .product-card {
+      background: rgba(24, 19, 17, 0.78);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      border: 1px solid rgba(161, 102, 60, 0.16);
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 38px rgba(12, 8, 6, 0.45);
+    }
+
+    .product-card h3 {
+      font-size: 1.28rem;
+      margin-bottom: 12px;
+    }
+
+    .product-meta {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+      color: var(--accent-cream);
+      font-size: 0.9rem;
+    }
+
+    .product-card p {
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(90, 59, 46, 0.35);
+      color: var(--accent-cream);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-right: 6px;
+      margin-bottom: 10px;
+    }
+
+    .product-cta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: var(--accent-caramel);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(220px, 1fr));
+      gap: 28px;
+    }
+
+    .feature-card {
+      background: linear-gradient(160deg, rgba(24, 18, 15, 0.92), rgba(15, 9, 6, 0.92));
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(161, 102, 60, 0.12);
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 18px;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: linear-gradient(to bottom, rgba(161, 102, 60, 0.6), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 28px;
+      padding-left: 22px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -14px;
+      top: 6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(247, 227, 195, 0.88), rgba(161, 102, 60, 0.7));
+      box-shadow: 0 0 18px rgba(247, 227, 195, 0.45);
+    }
+
+    .timeline-item h4 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .timeline-item span {
+      color: var(--accent-cream);
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+    }
+
+    .testimonial-section {
+      display: grid;
+      gap: 26px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .testimonial-card {
+      background: rgba(24, 19, 17, 0.82);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      border: 1px solid rgba(161, 102, 60, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonial-card::after {
+      content: '“';
+      position: absolute;
+      right: 20px;
+      bottom: -26px;
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      color: rgba(161, 102, 60, 0.12);
+    }
+
+    .testimonial-quote {
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-author {
+      font-weight: 600;
+      color: var(--accent-cream);
+    }
+
+    .faq-grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    details {
+      background: rgba(24, 19, 17, 0.72);
+      padding: 18px 22px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(161, 102, 60, 0.14);
+      transition: border var(--transition-base), background var(--transition-base);
+    }
+
+    details[open] {
+      border: 1px solid rgba(247, 227, 195, 0.35);
+      background: rgba(24, 19, 17, 0.9);
+    }
+
+    details summary {
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+    }
+
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .newsletter {
+      margin-top: 60px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+      gap: 40px;
+      background: linear-gradient(135deg, rgba(90, 59, 46, 0.25), rgba(15, 9, 6, 0.9));
+      border-radius: var(--radius-lg);
+      padding: 44px 48px;
+      border: 1px solid rgba(161, 102, 60, 0.25);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .newsletter h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .newsletter p {
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .newsletter form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .newsletter input {
+      flex: 1 1 220px;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 227, 195, 0.2);
+      background: rgba(12, 9, 7, 0.8);
+      color: var(--text-main);
+      font-size: 1rem;
+    }
+
+    .cta-banner {
+      margin-top: 90px;
+      padding: 46px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(115deg, rgba(24, 18, 15, 0.92), rgba(15, 9, 6, 0.96));
+      border: 1px solid rgba(161, 102, 60, 0.22);
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .cta-banner h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      margin-bottom: 18px;
+    }
+
+    .cta-banner p {
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 28px;
+    }
+
+    footer {
+      background: rgba(9, 6, 5, 0.9);
+      border-top: 1px solid rgba(161, 102, 60, 0.18);
+      padding: 48px 24px;
+    }
+
+    .footer-content {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: 28px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .footer-column h4 {
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 16px;
+    }
+
+    .footer-column ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      color: var(--text-muted);
+    }
+
+    .footer-bottom {
+      margin-top: 32px;
+      text-align: center;
+      color: rgba(245, 240, 235, 0.45);
+      font-size: 0.88rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .social-links a {
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(161, 102, 60, 0.22);
+      transition: color var(--transition-base), border var(--transition-base);
+    }
+
+    .social-links a:hover {
+      color: var(--accent-cream);
+      border-bottom-color: rgba(247, 227, 195, 0.6);
+    }
+
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .newsletter {
+        grid-template-columns: 1fr;
+        padding: 36px;
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+
+      nav ul {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-container {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .nav-cta {
+        width: 100%;
+        text-align: center;
+      }
+
+      main {
+        padding: 72px 20px 100px;
+      }
+
+      .hero-card {
+        padding: 30px;
+      }
+
+      .stats {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .newsletter {
+        padding: 28px;
+      }
+
+      .cta-banner {
+        padding: 32px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="logo">Cacao Noir</div>
+      <nav>
+        <ul>
+          <li><a href="#koleksi">Koleksi</a></li>
+          <li><a href="#kenapa">Keunggulan</a></li>
+          <li><a href="#sustain">Keberlanjutan</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <a class="nav-cta" href="#order">Pesan Sekarang</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Cokelat Batang Artisan dengan Lapisan Rasa yang Mendalam</h1>
+        <p>Temukan perpaduan kakao single-origin, gula kelapa alami, dan proses tempering presisi yang menghadirkan tekstur renyah sekaligus lembut di setiap gigitannya.</p>
+        <div class="hero-buttons">
+          <a class="btn-primary" href="#koleksi">Jelajahi Varian</a>
+          <a class="btn-secondary" href="#sustain">Kenali Filosofi Kami</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <span class="badge">Batch #CNC-72</span>
+        <h2>72% Kakao Ugandan Midnight Roast</h2>
+        <p>Rasakan aroma karamel malt, nuansa buah beri hitam, dan sentuhan espresso pada aftertaste. Cocok disandingkan dengan wine kering atau kopi cold brew.</p>
+        <div class="stats">
+          <div class="stat-item">
+            <span>72%</span>
+            Kakao Single-Origin
+          </div>
+          <div class="stat-item">
+            <span>12 Jam</span>
+            Konsching Perlahan
+          </div>
+          <div class="stat-item">
+            <span>0%</span>
+            Pengawet Buatan
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="koleksi">
+      <div class="section-header">
+        <h2>Signature Collection</h2>
+        <p>Dikemas dengan foil ramah lingkungan dan desain yang menawan. Ketiga varian favorit ini siap menjadi oleh-oleh kebanggaan yang menggoda indera.</p>
+      </div>
+      <div class="product-grid">
+        <article class="product-card">
+          <span class="tag">Terlaris</span>
+          <h3>Velvet Sea Salt Caramel</h3>
+          <div class="product-meta">
+            <span>65% Kakao</span>
+            <span>35g / batang</span>
+          </div>
+          <p>Karamel homemade dengan butter Belgia dan garam laut Bali memberikan keseimbangan rasa manis-gurih yang elegan.</p>
+          <div class="product-cta">
+            <span>\$4.80 / pcs</span>
+            <a href="#order">Tambah ke Keranjang →</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <h3>Midnight Almond Praline</h3>
+          <div class="product-meta">
+            <span>75% Kakao</span>
+            <span>40g / batang</span>
+          </div>
+          <p>Lapisan praline kacang almond panggang, memberi tekstur renyah halus dengan aroma kacang yang hangat.</p>
+          <div class="product-cta">
+            <span>\$5.10 / pcs</span>
+            <a href="#order">Tambah ke Keranjang →</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <span class="tag">Vegan</span>
+          <h3>Amber Citrus Harmony</h3>
+          <div class="product-meta">
+            <span>68% Kakao</span>
+            <span>32g / batang</span>
+          </div>
+          <p>Infus citrus madu dan kelopak jeruk, menghadirkan sensasi segar dengan sentuhan floral dan aftertaste madu.</p>
+          <div class="product-cta">
+            <span>\$4.60 / pcs</span>
+            <a href="#order">Tambah ke Keranjang →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="kenapa">
+      <div class="section-header">
+        <h2>Kenapa Cacao Noir?</h2>
+        <p>Dari pemilihan biji hingga pengemasan, setiap tahap dilakukan dengan ketelitian khas chocolatier yang menganggap cokelat sebagai karya seni.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🌱</div>
+          <h3>Fair-Trade & Transparan</h3>
+          <p>Kemitraan langsung dengan petani kakao memastikan kualitas tertinggi dan kesejahteraan komunitas perkebunan.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔥</div>
+          <h3>Tempering Presisi</h3>
+          <p>Teknik tempering tiga fase menghasilkan kilau glassy dan tekstur snap yang memuaskan setiap gigitan.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🥇</div>
+          <h3>Sertifikasi & Penghargaan</h3>
+          <p>Pemenang "Gold Bean Award 2024" untuk kategori cokelat batang artisan terbaik di Asia Tenggara.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sustain">
+      <div class="section-header">
+        <h2>Perjalanan Keberlanjutan Kami</h2>
+        <p>Kami percaya, rasa nikmat harus sejalan dengan jejak lingkungan yang positif. Inilah milestones penting yang kami raih.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <span>2021</span>
+          <h4>Transisi ke Kakao Rainforest-Alliance</h4>
+          <p>100% biji kakao kini disuplai dari kebun yang menerapkan agroforestri dan perlindungan biodiversitas.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <span>2022</span>
+          <h4>Kemasan Kompos</h4>
+          <p>Mengganti plastik biasa dengan kemasan selulosa berbahan dasar kayu bersertifikasi FSC.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <span>2024</span>
+          <h4>Netral Emisi Produksi</h4>
+          <p>Investasi panel surya dan offset karbon menjadikan fasilitas produksi kami netral emisi.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <h2>Suara Pecinta Cokelat</h2>
+        <p>Dengarkan langsung kata mereka yang tidak bisa berhenti memecahkan bungkus Cacao Noir.</p>
+      </div>
+      <div class="testimonial-section">
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"Setiap varian punya karakter unik. Favoritku Midnight Almond—cocok untuk pairing wine malam minggu."</p>
+          <p class="testimonial-author">— Laras, Sommelier</p>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"Tekstur snap-nya bikin nagih. Barang wajib di coffee shop kami sebagai kudapan pendamping espresso."</p>
+          <p class="testimonial-author">— Arvin, Pemilik Kopi Sudut</p>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"Kado perfect buat klien premium. Packaging-nya elegan, rasanya sophisticated. Branding goals!"</p>
+          <p class="testimonial-author">— Nadya, Konsultan Brand</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-header">
+        <h2>Pertanyaan yang Sering Muncul</h2>
+        <p>Masih penasaran? Buka lipatan FAQ berikut—tidak perlu takut meleleh.</p>
+      </div>
+      <div class="faq-grid">
+        <details>
+          <summary>Bagaimana cara penyimpanan terbaik?</summary>
+          <p>Simpan pada suhu 16–20°C, jauhkan dari sinar matahari langsung, dan pastikan lingkungan kering untuk mencegah blooming.</p>
+        </details>
+        <details>
+          <summary>Apakah ada opsi hadiah kustom?</summary>
+          <p>Tentu. Kami sediakan paket hampers dengan kartu ucapan personal dan pilihan ribbon. Hubungi tim concierge kami.</p>
+        </details>
+        <details>
+          <summary>Apakah cocok untuk vegan?</summary>
+          <p>Varian Amber Citrus Harmony dan Dark Noir Classic sepenuhnya plant-based tanpa bahan turunan susu.</p>
+        </details>
+        <details>
+          <summary>Metode pembayaran apa saja?</summary>
+          <p>Kami menerima transfer bank, e-wallet utama Indonesia, kartu kredit, dan pembayaran B2B.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="newsletter" id="order">
+      <div>
+        <h3>Ingin Batch Terbatas?</h3>
+        <p>Masukkan email untuk mendapatkan update rilis edisi terbatas, kelas pairing, dan promo seasonal.</p>
+        <div class="hero-buttons">
+          <a class="btn-secondary" href="mailto:hello@cacaonoir.id">Hubungi Concierge</a>
+        </div>
+      </div>
+      <div>
+        <form>
+          <input type="email" name="email" placeholder="Email Anda" required>
+          <button class="btn-primary" type="submit">Kirim Saya Manisnya</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="cta-banner">
+      <h3>Rayakan Momen dengan Cacao Noir</h3>
+      <p>Dari rapat penting, momen lamaran, hingga self-care setelah deadline, cokelat artisan kami siap memanjakan lidah dan jiwa Anda.</p>
+      <a class="btn-primary" href="#koleksi">Pilih Varian Favorit Anda</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-column">
+        <h4>Cacao Noir Atelier</h4>
+        <p>Kawasan Senopati 88<br>Jakarta Selatan</p>
+        <p>Email: hello@cacaonoir.id<br>Telepon: +62 811-9009-888</p>
+      </div>
+      <div class="footer-column">
+        <h4>Jam Operasional</h4>
+        <ul>
+          <li>Senin–Jumat: 09.00 – 20.00</li>
+          <li>Sabtu: 10.00 – 22.00</li>
+          <li>Minggu: 10.00 – 18.00</li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Tautan Cepat</h4>
+        <ul>
+          <li><a href="#koleksi">Katalog</a></li>
+          <li><a href="#kenapa">Tentang Kami</a></li>
+          <li><a href="#sustain">Keberlanjutan</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Terhubung</h4>
+        <div class="social-links">
+          <a href="https://instagram.com/cacaonoir">Instagram</a>
+          <a href="https://tiktok.com/@cacaonoir">TikTok</a>
+          <a href="https://youtube.com/@cacaonoir">YouTube</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 Cacao Noir Artisan Chocolate. Semua hak dilindungi yang manis-manis.
+    </div>
+  </footer>
+</body>
+</html>
